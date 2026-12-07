@@ -1,0 +1,18 @@
+srun-: job 3248483 queued and waiting for resources
+srun-: job 3248483 has been allocated resources
+=== Environment ===
+PyTorch: 2.6.0+cu126 (CUDA built: 12.6)
+Transformers: 5.24.1
+CUDA available: True
+GPU: NVIDIA GeForce RTX 3090
+Loading weights: 100%|██████████| 398/398 [00:09<00:00, 43.21it/s]
+
+Loaded /gpfs/work/bio/hongyaoyang23/fyp/llm_tool_posttrain/models/Qwen3-4B-Instruct-2507 in 13.90s
+
+=== Model Output ===
+Hello! I'm Qwen, a large-scale language model developed by Alibaba Cloud.
+
+=== Timing & Memory ===
+Generated tokens: 18
+Generation time: 3.15s (5.7 tok/s)
+Peak GPU memory allocated: 7.51 GB

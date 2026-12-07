@@ -1,0 +1,29 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large model weights, raw datasets, and training checkpoints (keep on HPC)
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+data/raw/*
+!data/raw/.gitkeep
+outputs/checkpoints/
+*.fastq
+*.fastq.gz
+*.bam
+*.vcf
