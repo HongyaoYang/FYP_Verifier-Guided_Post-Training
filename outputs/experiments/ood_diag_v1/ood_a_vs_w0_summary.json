@@ -1,0 +1,21 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "slurm_job_id": "3344299",
+  "num_ood_tasks": 52,
+  "arm_a_original": {"l1": 52, "l2": 45, "l3": 32, "l3_acc_pct": 61.54, "silent_error_rate_pct": 28.89},
+  "w0_id_18demo_sft": {"l1": 52, "l2": 52, "l3": 42, "l3_acc_pct": 80.77, "silent_error_rate_pct": 19.23},
+  "w0_minus_arm_a": {
+    "n_clusters": 6,
+    "delta_pp": 20.83,
+    "ci95_lo_pp": 0.0,
+    "ci95_hi_pp": 50.0,
+    "per_family_delta_pp": {
+      "ood_clinical_unit_cohort": 0.0,
+      "ood_clinical_visit_lab_window": 0.0,
+      "ood_geo_dual_diff_json": 87.5,
+      "ood_perturbation_decoy": 37.5,
+      "ood_uniprot_group_stats": 0.0,
+      "ood_uniprot_length_filter": 0.0
+    }
+  }
+}
