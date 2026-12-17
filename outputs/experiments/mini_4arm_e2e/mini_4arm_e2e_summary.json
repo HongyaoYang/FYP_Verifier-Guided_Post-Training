@@ -1,0 +1,41 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "slurm_job_id": "3343956",
+  "stage1_batched_rollout": {
+    "total_trajectories": 108,
+    "batch_size": 9,
+    "elapsed_s": 947.58,
+    "sec_per_trajectory": 8.77,
+    "l1_pass": 100,
+    "l2_pass": 71,
+    "l3_pass": 29,
+    "l3_acc_pct": 26.85,
+    "silent_error_rate_pct": 59.15
+  },
+  "stage2_dataset_audit": {
+    "seed": 42,
+    "max_per_task": 2,
+    "total_tasks_in_pool": 27,
+    "covered_tasks_count": 9,
+    "excluded_zero_pass_count": 18,
+    "coverage_pct": 33.33,
+    "arm_c_trajectories": 17,
+    "exec_only_trajectories": 17,
+    "same_pool_raw_trajectories": 17,
+    "c_vs_exec_overlap_count": 10,
+    "c_vs_exec_overlap_pct": 58.82,
+    "exec_only_actual_l3_pass_pct": 88.24,
+    "supervised_tokens": {
+      "arm_c": 13241,
+      "exec_only": 13843,
+      "same_pool_raw": 13646,
+      "c_vs_exec_token_diff_pct": 4.55
+    }
+  },
+  "stage4_frozen_eval_summary": {
+    "arm_a_original": {"l1": 9, "l2": 8, "l3": 3, "l3_acc_pct": 33.33, "silent_error_rate_pct": 62.5},
+    "arm_b_standard_sft": {"l1": 9, "l2": 9, "l3": 9, "l3_acc_pct": 100.0, "silent_error_rate_pct": 0.0},
+    "arm_exec_only": {"l1": 9, "l2": 9, "l3": 4, "l3_acc_pct": 44.44, "silent_error_rate_pct": 55.56},
+    "arm_c_verified_rft": {"l1": 9, "l2": 8, "l3": 4, "l3_acc_pct": 44.44, "silent_error_rate_pct": 50.0}
+  }
+}
