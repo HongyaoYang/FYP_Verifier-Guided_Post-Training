@@ -1,0 +1,24 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "slurm_job_id": "3323774",
+  "tokenizer_tool_call_id": 151657,
+  "tokenizer_tool_call_is_special": false,
+  "num_tasks": 12,
+  "rollouts_per_task": 4,
+  "temperature": 0.7,
+  "total_trajectories": 48,
+  "elapsed_s": 392.71,
+  "sec_per_trajectory": 8.18,
+  "l1_pass_pct": 100.0,
+  "l2_pass_pct": 100.0,
+  "l3_pass_pct": 97.92,
+  "error_buckets": {
+    "pass": 47,
+    "l3_file_failure": 1
+  },
+  "pass_at_k": {
+    "pass@1": 97.92,
+    "pass@2": 100.0,
+    "pass@4": 100.0
+  }
+}

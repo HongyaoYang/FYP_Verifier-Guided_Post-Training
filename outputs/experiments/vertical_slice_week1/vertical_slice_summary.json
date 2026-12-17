@@ -1,0 +1,41 @@
+{
+  "tools_spec_version": "v1.0",
+  "used_real_hpc_geo": true,
+  "unit_tests": {
+    "all_passed": true,
+    "num_tests": 7
+  },
+  "gpu_pilot": {
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "slurm_job_id": "3343673",
+    "k": 6,
+    "temperature": 0.7,
+    "total_trajectories": 12,
+    "per_task": {
+      "geo_dex_summary_v1": {
+        "n": 6,
+        "l1_pass": 6,
+        "l2_pass": 6,
+        "l3_pass": 6,
+        "l3_fail_given_l1l2": 0,
+        "unjudgeable": 0,
+        "pass_at_1_pct": 100.0,
+        "silent_error_rate_pct": 0.0,
+        "mean_runtime_s": 29.49,
+        "mean_turns": 9.0
+      },
+      "clinical_visit_lab_v1": {
+        "n": 6,
+        "l1_pass": 6,
+        "l2_pass": 6,
+        "l3_pass": 0,
+        "l3_fail_given_l1l2": 6,
+        "unjudgeable": 0,
+        "pass_at_1_pct": 0.0,
+        "silent_error_rate_pct": 100.0,
+        "mean_runtime_s": 26.58,
+        "mean_turns": 8.0
+      }
+    }
+  }
+}
