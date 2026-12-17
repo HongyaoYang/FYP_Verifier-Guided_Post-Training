@@ -1,0 +1,22 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "slurm_job_id": "3343754",
+  "k": 2,
+  "temperature": 0.7,
+  "tasks_per_family": 4,
+  "overall": {
+    "n_trajectories": 72,
+    "n_tasks": 36,
+    "covered_tasks_ge1_l3_pass": 10,
+    "l1_pass_pct": 100.0,
+    "l2_pass_pct": 45.83,
+    "l3_pass_at_1_pct": 22.22,
+    "l3_fail_given_l1l2": 17,
+    "l1l2_judgeable_n": 33,
+    "silent_error_rate_pct": 51.52,
+    "unjudgeable": 0,
+    "mean_turns": 5.39,
+    "mean_runtime_s": 18.39,
+    "pass_at_2_pct": 27.78
+  }
+}
