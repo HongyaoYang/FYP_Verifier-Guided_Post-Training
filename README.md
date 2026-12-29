@@ -1,19 +1,25 @@
 # Verifier-Guided Post-Training for Reliable Tool-Using Large Language Models
-### A Cross-Model Study with Bioinformatics Applications (XJTLU FYP)
 
 **Author:** Hongyao Yang (Academy of Life and Natural Sciences, Xi'an Jiaotong-Liverpool University)  
-**Research Split:** 75% LLM Post-Training & Agent Engineering · 25% Bioinformatics Workflow Validation
 
----
+![Project: XJTLU FYP](https://img.shields.io/badge/Project-XJTLU%20FYP-254463?style=flat-square) ![Stage: Proof of concept](https://img.shields.io/badge/Stage-Proof%20of%20concept-08776F?style=flat-square) ![Verifier: 3 layers](https://img.shields.io/badge/Verifier-3%20layers-525968?style=flat-square)
+
+A tool can run without errors and still write the wrong answer. In the pilot, a workflow returned a fraction where the output required a percentage. The call and execution checks passed; the output check caught the unit error.
+
+**Open question:** Does training on trajectories that pass all three checks improve tool use on unseen tasks? The pilot demonstrates error detection. It does not establish a benefit from fine-tuning.
+
+[Run evidence](outputs/experiments/poc_gc_run1/poc_gc_results.jsonl) · [Verifier demo](scripts/poc_tool_gc_verify.py) · [Proposal](docs/proposal/) · [Reading list](#7-core-reading-list)
 
 ## 1. Research Problem & Core Hypothesis
+
+**Planned research split:** 75% LLM post-training and agent engineering · 25% bioinformatics workflow validation.
 
 **Research Question.** Can fine-tuning a compact open-weight LLM on execution-verified trajectories—filtered by a deterministic three-layer verifier—improve end-to-end tool-use reliability and generalization on unseen data-analysis and bioinformatics tasks compared with standard supervised fine-tuning (SFT)?
 
 **研究问题。** 在隔离沙箱中实际执行工具调用，并用确定性三层验证器（调用合法性 × 执行状态 × 最终产物与单位正确性）筛选通过轨迹进行 LoRA 微调（RFT），能否在未见数据分析与生信任务上显著超越标准示范 SFT？
 
 - **Why Execution Success $\neq$ Task Correctness:** A syntactically valid tool call that executes without crashing can still silently corrupt downstream scientific analysis (e.g., calling `compute_gc(unit="fraction")` writes `0.50` into a `gc_percent` column expecting `50.0 %`).
-- **Primary Hypothesis ($H_1$):** Verifier-guided Rejection-Sampling Fine-Tuning (**Arm C**) will achieve a statistically significant higher end-to-end task success rate than budget-matched Standard LoRA SFT (**Arm B**) and Zero-Shot (**Arm A**) on held-out, out-of-distribution (OOD), and perturbed tasks—and this gain will persist against a **Same-Pool Random Selection Ablation**.
+- **Primary Hypothesis ($H_1$):** Verifier-guided Rejection-Sampling Fine-Tuning (**Arm C**) will achieve a significantly higher end-to-end task success rate than budget-matched Standard LoRA SFT (**Arm B**) and Zero-Shot (**Arm A**) on held-out, out-of-distribution (OOD), and perturbed tasks—and this gain will persist against a **Same-Pool Random Selection Ablation**.
 
 ![FYP 6-Step Research Workflow](docs/FYP_Current_Workflow_Steps.png)
 
@@ -31,6 +37,8 @@
 ---
 
 ## 3. Repository Architecture
+
+The tree describes the intended layout. See the linked evidence above for completed runs.
 
 ```text
 FYP_Verifier-Guided_Post-Training/
@@ -56,9 +64,9 @@ FYP_Verifier-Guided_Post-Training/
 
 ---
 
-## 4. Data Strategy & Performance-First Scale
+## 4. Planned datasets and evaluation splits
 
-To ensure external validity, biological authenticity, and zero test leakage, the formal benchmark replaces the early PoC `DART_seq` slice with authoritative public datasets:
+The proposed benchmark expands beyond the pilot. The following task counts, splits and calibration targets are design goals:
 
 - **Bioinformatics Sources (25%):**
   - **NCBI RefSeq** (real gene/CDS FASTA sequences with natural lengths and gene symbols) for multi-step Biopython workflows.
@@ -75,7 +83,7 @@ To ensure external validity, biological authenticity, and zero test leakage, the
 
 ## 5. Deterministic 3-Layer Verifier & Controlled Experimental Matrix
 
-Every executed trajectory $\tau$ is scored by a deterministic composite verifier:
+Under the proposed protocol, each trajectory $\tau$ is scored by a deterministic composite verifier:
 
 $$V(x, \tau) = V_{\text{call}}(\tau) \cdot V_{\text{exec}}(\tau) \cdot V_{\text{out}}(x, \tau) \in \{0, 1\}$$
 
@@ -83,7 +91,7 @@ $$V(x, \tau) = V_{\text{call}}(\tau) \cdot V_{\text{exec}}(\tau) \cdot V_{\text{
 2. **Layer 2 ($V_{\text{exec}}$):** Crash-free execution inside a resource-limited subprocess sandbox (30 s timeout, memory cap, read-only input, no network) producing a non-empty target file.
 3. **Layer 3 ($V_{\text{out}}$):** Independent recomputation of ground-truth outputs checking exact columns, sequence/gene IDs, row counts, numerical tolerances ($\le 10^{-4}$), and required units.
 
-All arms initialize from the identical checkpoint (`Qwen/Qwen3-4B-Instruct-2507`) with strictly matched LoRA rank, learning rate, token budget, loss masking (excluding system prompts and tool observations), and decoding limits on XJTLU HPC (`NVIDIA RTX 4090 / RTX 3090 24 GB`, `-A shuihuawang_fyp --qos=1gpu`):
+In the planned comparison, the training arms start from the identical checkpoint (`Qwen/Qwen3-4B-Instruct-2507`) with strictly matched LoRA rank, learning rate, token budget, loss masking (excluding system prompts and tool observations), and decoding limits on XJTLU HPC (`NVIDIA RTX 4090 / RTX 3090 24 GB`, `-A shuihuawang_fyp --qos=1gpu`):
 
 | Arm / Condition | Training Data Source | Purpose |
 | :--- | :--- | :--- |
