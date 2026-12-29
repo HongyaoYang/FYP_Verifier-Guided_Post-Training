@@ -2,7 +2,7 @@
 
 **Author:** Hongyao Yang (Academy of Life and Natural Sciences, Xi'an Jiaotong-Liverpool University)  
 
-![Project: XJTLU FYP](https://img.shields.io/badge/Project-XJTLU%20FYP-254463?style=flat-square) ![Stage: Proof of concept](https://img.shields.io/badge/Stage-Proof%20of%20concept-08776F?style=flat-square) ![Verifier: 3 layers](https://img.shields.io/badge/Verifier-3%20layers-525968?style=flat-square)
+[![Project: XJTLU FYP](https://img.shields.io/badge/Project-XJTLU%20FYP-254463?style=flat-square)](docs/proposal/) [![Stage: Proof of concept](https://img.shields.io/badge/Stage-Proof%20of%20concept-08776F?style=flat-square)](outputs/experiments/poc_gc_run1/poc_gc_results.jsonl) [![Verifier: 3 layers](https://img.shields.io/badge/Verifier-3%20layers-525968?style=flat-square)](scripts/poc_tool_gc_verify.py)
 
 A tool can run without errors and still write the wrong answer. In the pilot, a workflow returned a fraction where the output required a percentage. The call and execution checks passed; the output check caught the unit error.
 
